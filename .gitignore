@@ -16,3 +16,7 @@ dist/
 
 # FFmpeg is installed separately
 ffmpeg.exe
+
+# Test output of the exe build
+result/
+selftest.txt

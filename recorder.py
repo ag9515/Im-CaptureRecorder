@@ -29,6 +29,7 @@ import sys
 import threading
 import time
 import traceback
+import webbrowser
 from array import array
 
 IS_WIN = os.name == "nt"
@@ -49,14 +50,17 @@ except Exception as _e:  # noqa: BLE001
     AUDIO_OK, AUDIO_ERR = False, str(_e)
 
 APP_TITLE = "Im CaptureRecorder"
-APP_VERSION = "1.1"
+APP_VERSION = "1.2"
 
 
 # =============================================================================
 # Paths, log, settings
 # =============================================================================
+FROZEN = bool(getattr(sys, "frozen", False))   # True in ImCaptureRecorder.exe
+
+
 def _app_dir():
-    if getattr(sys, "frozen", False):
+    if FROZEN:
         return os.path.dirname(os.path.abspath(sys.executable))
     return os.path.dirname(os.path.abspath(__file__))
 
@@ -65,7 +69,10 @@ APP_DIR = _app_dir()
 
 
 def _data_dir():
+    """Next to recorder.py if that folder is writable. The exe always uses AppData, so it leaves nothing in Downloads."""
     try:
+        if FROZEN:
+            raise OSError
         probe = os.path.join(APP_DIR, ".write_test")
         with open(probe, "w") as f:
             f.write("x")
@@ -200,6 +207,29 @@ def find_ffmpeg():
         if c and os.path.isfile(c):
             return c
     return None
+
+
+FFMPEG_PAGE = "https://www.gyan.dev/ffmpeg/builds/"
+
+
+def install_ffmpeg():
+    """Install FFmpeg (Gyan.FFmpeg, full build) with winget in its own console window, so the download is visible.
+    Returns the path of ffmpeg.exe, or None."""
+    winget = shutil.which("winget")
+    if not winget:
+        log("install ffmpeg: winget not found")
+        return None
+    args = [winget, "install", "-e", "--id", "Gyan.FFmpeg", "--source", "winget",
+            "--accept-source-agreements", "--accept-package-agreements"]
+    log("install ffmpeg: " + cmdline(args))
+    try:
+        rc = subprocess.run(args, creationflags=subprocess.CREATE_NEW_CONSOLE).returncode
+    except OSError as e:
+        log(f"install ffmpeg failed: {e}")
+        return None
+    ff = find_ffmpeg()
+    log(f"install ffmpeg: exit code {rc}, found {ff}")
+    return ff
 
 
 def ffmpeg_version(ffmpeg):
@@ -1617,6 +1647,7 @@ class App:
         self.last_output = None
         self.close_after_save = False
         self.pending_fatal = False
+        self.asked_ffmpeg = False
         self.cfg_fps = 60
         self._disk_tick = 0
 
@@ -1788,7 +1819,7 @@ class App:
         self.lbl_gpu.grid(row=4, column=0, columnspan=2, sticky="w", pady=(4, 0))
 
         # ---- record button and status
-        self.btn = tk.Button(outer, text="Checking…", command=self.toggle, state="disabled",
+        self.btn = tk.Button(outer, text="Checking…", command=self._on_button, state="disabled",
                              font=(fam, 13, "bold"), fg="white", bg=self.RED,
                              activeforeground="white", activebackground=self.RED_DARK,
                              disabledforeground="#f0f0f0", relief="flat", bd=0, height=2, cursor="hand2")
@@ -1848,9 +1879,11 @@ class App:
     def _start_probe(self):
         if not self.ffmpeg:
             self.state = "noffmpeg"
-            self._set_msg("FFmpeg was not found. Run setup.bat in the program folder, or get the "
-                          "full build from gyan.dev and put ffmpeg.exe in this folder.", "warn")
+            self._set_msg("FFmpeg does the recording, but it is not on this PC yet.", "warn")
             self._refresh_ui()
+            if IS_WIN and not self.asked_ffmpeg:
+                self.asked_ffmpeg = True
+                self.root.after(600, self._get_ffmpeg)
             return
         self.state = "probing"
         self._refresh_ui()
@@ -1862,6 +1895,40 @@ class App:
             self.events.put(("probe", data))
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _get_ffmpeg(self):
+        if self.state != "noffmpeg":
+            return
+        self.ffmpeg = find_ffmpeg()          # it may have been installed or copied here in the meantime
+        if self.ffmpeg:
+            self._start_probe()
+            return
+        if not shutil.which("winget"):
+            if messagebox.askyesno(APP_TITLE, "FFmpeg is needed to record.\n\n"
+                                   "Open the download page? Get ffmpeg-release-full, copy bin\\ffmpeg.exe into this "
+                                   f"folder, then click Get FFmpeg again.\n\n{APP_DIR}", parent=self.root):
+                webbrowser.open(FFMPEG_PAGE)
+            return
+        if not messagebox.askyesno(APP_TITLE, "FFmpeg is needed to record.\n\n"
+                                   "Download and install it now? Windows Package Manager (winget) will install the "
+                                   "package Gyan.FFmpeg and accept its license terms for you.\n\n"
+                                   "A console window shows the progress and closes when it is done.", parent=self.root):
+            return
+        self.state = "installing"
+        self._set_msg("Installing FFmpeg. This can take a few minutes.", "info")
+        self._refresh_ui()
+        threading.Thread(target=lambda: self.events.put(("ffmpeg", install_ffmpeg())), daemon=True).start()
+
+    def _on_ffmpeg(self, path):
+        self.ffmpeg = path
+        if path:
+            self._set_msg("FFmpeg is installed.", "ok")
+            self._start_probe()
+            return
+        self.state = "noffmpeg"
+        self._set_msg("FFmpeg could not be installed. Try again, or get ffmpeg-release-full from gyan.dev and "
+                      f"put ffmpeg.exe in this folder: {APP_DIR}", "warn")
+        self._refresh_ui()
 
     def _refresh_monitors(self):
         if self.state != "idle" or not self.ffmpeg:
@@ -2008,6 +2075,12 @@ class App:
         elif self.state == "probing":
             self.btn.configure(text="Checking devices…", state="disabled", bg="#999999")
             self.lbl_state.configure(text="Checking graphics card and monitors…", foreground="#333")
+        elif self.state == "noffmpeg":
+            self.btn.configure(text="Get FFmpeg", state="normal", bg=self.DARK, activebackground="#111111")
+            self.lbl_state.configure(text="FFmpeg needed", foreground="#c0392b")
+        elif self.state == "installing":
+            self.btn.configure(text="Installing FFmpeg…", state="disabled", bg="#999999")
+            self.lbl_state.configure(text="Installing FFmpeg…", foreground="#333")
         else:
             self.btn.configure(text="Cannot record", state="disabled", bg="#999999")
             self.lbl_state.configure(text="Setup problem", foreground="#c0392b")
@@ -2138,6 +2211,8 @@ class App:
             self._on_probe(ev[1])
         elif kind == "monitors":
             self._fill_monitors(ev[1])
+        elif kind == "ffmpeg":
+            self._on_ffmpeg(ev[1])
         elif kind == "hotkey":
             self.toggle()
         elif kind == "hotkey_result":
@@ -2214,6 +2289,12 @@ class App:
             self.start_recording()
         elif self.state == "recording":
             self.stop_recording()
+
+    def _on_button(self):
+        if self.state == "noffmpeg":
+            self._get_ffmpeg()
+        else:
+            self.toggle()
 
     def _collect_cfg(self):
         try:
@@ -2505,6 +2586,8 @@ def test_record(seconds, quiet=False, region_rect=None, show_frame=False):
 
 
 def main():
+    if sys.stdout is None and len(sys.argv) > 1:   # the exe has no console: write the result to a file
+        sys.stdout = sys.stderr = open(os.path.join(DATA_DIR, "selftest.txt"), "w", encoding="utf-8", buffering=1)
     if "--selftest" in sys.argv:
         return selftest()
     if "--test-record" in sys.argv:

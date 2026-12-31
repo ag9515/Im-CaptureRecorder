@@ -1,0 +1,51 @@
+name: Build exe
+
+on:
+  push:
+    branches: [exe-test]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build ImCaptureRecorder.exe
+        run: |
+          python -m pip install --disable-pip-version-check pyinstaller -r requirements.txt pillow
+          pyinstaller --noconfirm --onefile --windowed --name ImCaptureRecorder --icon assets/icon.ico recorder.py
+          Get-Item dist/ImCaptureRecorder.exe | Select-Object Name, Length
+
+      - name: Test the exe
+        run: ./.github/test_exe.ps1
+
+      - name: Save the test result
+        if: always() && github.ref == 'refs/heads/exe-test'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan exe-test-results
+          git rm -rfq --cached .
+          git add -f result
+          git commit -qm "Test result"
+          git push -f origin exe-test-results
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash dist/ImCaptureRecorder.exe -Algorithm SHA256).Hash.ToLower()
+          $notes = (Get-Content .github/release_notes.md -Raw) + "`nSHA-256 of ImCaptureRecorder.exe: ``$hash```n"
+          Set-Content notes.md $notes -Encoding utf8
+          $pre = if ("${{ github.ref_name }}" -match "beta") { "--prerelease" } else { "--latest" }
+          gh release create "${{ github.ref_name }}" dist/ImCaptureRecorder.exe --title "Im CaptureRecorder ${{ github.ref_name }}" --notes-file notes.md $pre
