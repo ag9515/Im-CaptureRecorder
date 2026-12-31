@@ -1,0 +1,18 @@
+# Local settings, logs and recordings
+settings.json
+*.log
+_*_log.txt
+test_recording/
+*.mp4
+*.mov
+*.mkv
+*.wav
+
+# Python and build output
+__pycache__/
+build/
+dist/
+*.spec
+
+# FFmpeg is installed separately
+ffmpeg.exe
