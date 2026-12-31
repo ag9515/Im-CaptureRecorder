@@ -19,22 +19,22 @@ A screen recorder for Windows, made for game sound work. It records high-quality
 - A global hotkey (`Ctrl+Alt+F9` by default) that also works inside games.
 - If the program stops while recording, the video and sound recorded so far stay in the output folder.
 
-## Requirements
-
-- Windows 10 or 11
-- Python 3.9 or newer
-- FFmpeg 6.0 or newer, full build
-
-`setup.bat` installs the audio library, and FFmpeg if it is missing.
-
 ## Install
 
-1. Install [Python](https://www.python.org/downloads/). Tick **Add python.exe to PATH** on the first screen.
+**The easy way: the exe**
+
+1. Download `ImCaptureRecorder.exe` from [Releases](https://github.com/ag9515/Im-CaptureRecorder/releases). Python is not needed.
+2. Double-click it. The exe is not signed, so Windows may show **Windows protected your PC**. Click **More info**, then **Run anyway**.
+3. FFmpeg does the recording. If it is not on your PC, the program offers to install it with winget.
+
+**With Python**
+
+1. Install [Python](https://www.python.org/downloads/) 3.9 or newer. Tick **Add python.exe to PATH** on the first screen.
 2. Download this repository (**Code > Download ZIP**) and unzip it.
-3. Double-click `setup.bat`. At the end it lists the encoders it found. `h264_nvenc` means NVIDIA GPU encoding works.
+3. Double-click `setup.bat`. It installs the audio library, and FFmpeg if it is missing. At the end it lists the encoders it found. `h264_nvenc` means NVIDIA GPU encoding works.
 4. Double-click `start.bat` to run the program.
 
-If FFmpeg cannot be installed automatically, download `ffmpeg-release-full` from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) and put `ffmpeg.exe` next to `recorder.py`.
+Both need Windows 10 or 11 and FFmpeg 6.0 or newer. If FFmpeg cannot be installed automatically, download `ffmpeg-release-full` from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) and put `ffmpeg.exe` next to the exe or `recorder.py`.
 
 ## Output
 
@@ -59,6 +59,7 @@ Recordings are saved in `Videos\ImCaptureRecorder` unless you change the folder.
 
 - **The hotkey is not set:** another program, such as the NVIDIA app, uses the same keys. Choose another combination.
 - **"Recording restarted in compatibility mode":** normal on laptops with two GPUs. The quality is the same, with a little more CPU use.
+- **Settings and log:** the exe keeps them in `%APPDATA%\ImCaptureRecorder`. The Python version keeps them next to `recorder.py`.
 - **Other problems:** click **Open log**, or run `start_debug.bat` to see messages in a console window.
 
 ## Files
@@ -71,7 +72,8 @@ Recordings are saved in `Videos\ImCaptureRecorder` unless you change the folder.
 | `start_debug.bat` | Runs it with a console window |
 | `test_record.bat`, `test_region.bat` | 5-second test recordings |
 | `auto_install.bat`, `auto_install.ps1` | Installs everything, makes a test recording and a desktop shortcut |
-| `build_exe.bat` | Optional: builds `ImCaptureRecorder.exe`, which runs without Python |
+| `build_exe.bat` | Builds `ImCaptureRecorder.exe` on your own PC |
+| `.github` | Builds and tests the exe on GitHub for each release |
 
 ## About
 
@@ -79,4 +81,4 @@ Designed by Hyunjun Im, an aspiring game sound designer in Korea. The code was w
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The exe also contains Python, Tcl/Tk, PortAudio and PyAudioWPatch, which have their own licenses. FFmpeg is not included.

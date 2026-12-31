@@ -1667,6 +1667,11 @@ class App:
         r = self.root
         r.title(f"{APP_TITLE} {APP_VERSION}: high-quality screen recording")
         r.resizable(False, False)
+        if IS_WIN:
+            try:
+                r.iconbitmap(default=sys.executable if FROZEN else os.path.join(APP_DIR, "assets", "icon.ico"))
+            except tk.TclError:
+                pass
         st = ttk.Style(r)
         if IS_WIN:
             try:
@@ -1841,6 +1846,7 @@ class App:
         ttk.Button(bf, text="Open log", command=lambda: open_path(LOG_PATH)).grid(row=0, column=1, padx=6)
         self.lbl_info = ttk.Label(stf, text="", style="Hint.TLabel")
         self.lbl_info.grid(row=4, column=0, sticky="w", pady=(6, 0))
+        self._fit_screen(outer, vf, af, of, xf, stf)
         self._update_disk()
 
     def _init_overlay(self):
@@ -1866,6 +1872,23 @@ class App:
         except Exception as e:  # noqa: BLE001
             log(f"overlay init failed: {e}")
             self.overlay, self.overlay_ok = None, False
+
+    def _fit_screen(self, outer, vf, af, of, xf, stf):
+        """Two columns on low screens (1080p, or higher with display scaling), and start inside the screen."""
+        r = self.root
+        r.update_idletasks()
+        sw, sh = r.winfo_screenwidth(), r.winfo_screenheight()
+        if r.winfo_reqheight() * 1.25 > sh and r.winfo_reqwidth() * 2 < sw:
+            outer.columnconfigure((0, 1), weight=1, uniform="half")
+            for w, row, col in ((vf, 0, 0), (of, 1, 0), (af, 0, 1), (xf, 1, 1)):
+                w.grid_configure(row=row, column=col, sticky="nsew", pady=(8 * row, 0),
+                                 padx=(0, 6) if col == 0 else (6, 0))
+            self.btn.grid_configure(columnspan=2)
+            stf.grid_configure(columnspan=2)
+            self.lbl_msg.configure(wraplength=1000)
+            r.update_idletasks()
+        w, h = r.winfo_reqwidth(), r.winfo_reqheight()
+        r.geometry(f"+{max(0, (sw - w) // 2)}+{max(0, (sh - h - 80) // 3)}")
 
     def _show_overlay(self, on):
         if self.overlay is None or not self.overlay_ok:
