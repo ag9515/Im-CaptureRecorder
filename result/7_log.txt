@@ -1,0 +1,115 @@
+[12-31 07:47:29.710] ===== Im CaptureRecorder 1.2 start  python 3.12.10  admin=True
+[12-31 07:47:57.838] monitor probe 0 failed:
+[12-31 07:47:57.838] Stream mapping:
+[12-31 07:47:57.838]   format:default -> Stream #0:0 (wrapped_avframe)
+[12-31 07:47:57.838] Press [q] to stop, [?] for help
+[12-31 07:47:57.838] [Parsed_ddagrab_0 @ 000001ac9f42f540] Failed to create D3D11VA device.
+[12-31 07:47:57.838] [Parsed_ddagrab_0 @ 000001ac9f42f540] Failed to configure output pad on Parsed_ddagrab_0
+[12-31 07:47:57.838] [fc#0 @ 000001ac9f368840] Error configuring filter graph: Unknown error occurred
+[12-31 07:47:57.838] [fc#0 @ 000001ac9f368840] Task finished with error: Unknown error occurred
+[12-31 07:47:57.838] [fc#0 @ 000001ac9f368840] Terminating thread with error: Unknown error occurred
+[12-31 07:47:57.838] [vost#0:0/wrapped_avframe @ 000001ac9f369840] [enc:wrapped_avframe @ 000001ac9f370040] Could not open encoder before EOF
+[12-31 07:47:57.838] [vost#0:0/wrapped_avframe @ 000001ac9f369840] Task finished with error: Invalid argument
+[12-31 07:47:57.838] [vost#0:0/wrapped_avframe @ 000001ac9f369840] Terminating thread with error: Invalid argument
+[12-31 07:47:57.838] [out#0/null @ 000001ac9f389180] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:47:57.838] frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.01    
+[12-31 07:47:57.838] Conversion failed!
+[12-31 07:47:57.933] encoder h264_nvenc not usable: vost#0:0/h264_nvenc @ 00000167d49b07c0] Task finished with error: Invalid argument
+[12-31 07:47:57.933] [vost#0:0/h264_nvenc @ 00000167d49b07c0] Terminating thread with error: Invalid argument
+[12-31 07:47:57.933] [out#0/null @ 00000167d6348640] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:47:57.989] encoder hevc_nvenc not usable: vost#0:0/hevc_nvenc @ 000002604912c2c0] Task finished with error: Invalid argument
+[12-31 07:47:57.989] [vost#0:0/hevc_nvenc @ 000002604912c2c0] Terminating thread with error: Invalid argument
+[12-31 07:47:57.989] [out#0/null @ 000002604ac28bc0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:47:58.042] encoder av1_nvenc not usable: 
+[12-31 07:47:58.042] [vost#0:0/av1_nvenc @ 00000207d6e01000] Task finished with error: Invalid argument
+[12-31 07:47:58.042] [vost#0:0/av1_nvenc @ 00000207d6e01000] Terminating thread with error: Invalid argument
+[12-31 07:47:58.042] [out#0/null @ 00000207d4eae4c0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:47:58.090] encoder h264_amf not usable: F
+[12-31 07:47:58.090] [vost#0:0/h264_amf @ 0000027c3f4e0c40] Task finished with error: Invalid argument
+[12-31 07:47:58.090] [vost#0:0/h264_amf @ 0000027c3f4e0c40] Terminating thread with error: Invalid argument
+[12-31 07:47:58.090] [out#0/null @ 0000027c3d57bf00] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:47:58.140] encoder hevc_amf not usable: F
+[12-31 07:47:58.140] [vost#0:0/hevc_amf @ 0000022136adec00] Task finished with error: Invalid argument
+[12-31 07:47:58.140] [vost#0:0/hevc_amf @ 0000022136adec00] Terminating thread with error: Invalid argument
+[12-31 07:47:58.140] [out#0/null @ 0000022136adc2c0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:47:58.192] encoder av1_amf not usable: EOF
+[12-31 07:47:58.192] [vost#0:0/av1_amf @ 0000028d1f620580] Task finished with error: Invalid argument
+[12-31 07:47:58.192] [vost#0:0/av1_amf @ 0000028d1f620580] Terminating thread with error: Invalid argument
+[12-31 07:47:58.192] [out#0/null @ 0000028d1d74ce40] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.061] ===== test-record 5s  admin=True
+[12-31 07:48:00.137] monitor probe 0 failed:
+[12-31 07:48:00.137] Stream mapping:
+[12-31 07:48:00.137]   format:default -> Stream #0:0 (wrapped_avframe)
+[12-31 07:48:00.137] Press [q] to stop, [?] for help
+[12-31 07:48:00.137] [Parsed_ddagrab_0 @ 0000018e20e10d80] Failed to create D3D11VA device.
+[12-31 07:48:00.137] [Parsed_ddagrab_0 @ 0000018e20e10d80] Failed to configure output pad on Parsed_ddagrab_0
+[12-31 07:48:00.137] [fc#0 @ 0000018e20d48a40] Error configuring filter graph: Unknown error occurred
+[12-31 07:48:00.137] [fc#0 @ 0000018e20d48a40] Task finished with error: Unknown error occurred
+[12-31 07:48:00.137] [fc#0 @ 0000018e20d48a40] Terminating thread with error: Unknown error occurred
+[12-31 07:48:00.137] [vost#0:0/wrapped_avframe @ 0000018e20d49980] [enc:wrapped_avframe @ 0000018e20d4f2c0] Could not open encoder before EOF
+[12-31 07:48:00.137] [vost#0:0/wrapped_avframe @ 0000018e20d49980] Task finished with error: Invalid argument
+[12-31 07:48:00.137] [vost#0:0/wrapped_avframe @ 0000018e20d49980] Terminating thread with error: Invalid argument
+[12-31 07:48:00.137] [out#0/null @ 0000018e20d6a600] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.137] frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.01    
+[12-31 07:48:00.137] Conversion failed!
+[12-31 07:48:00.233] encoder h264_nvenc not usable: vost#0:0/h264_nvenc @ 000002269a9d0ec0] Task finished with error: Invalid argument
+[12-31 07:48:00.233] [vost#0:0/h264_nvenc @ 000002269a9d0ec0] Terminating thread with error: Invalid argument
+[12-31 07:48:00.233] [out#0/null @ 000002269891d940] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.287] encoder hevc_nvenc not usable: vost#0:0/hevc_nvenc @ 0000024e086d0c40] Task finished with error: Invalid argument
+[12-31 07:48:00.287] [vost#0:0/hevc_nvenc @ 0000024e086d0c40] Terminating thread with error: Invalid argument
+[12-31 07:48:00.287] [out#0/null @ 0000024e068ad9c0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.338] encoder av1_nvenc not usable: 
+[12-31 07:48:00.338] [vost#0:0/av1_nvenc @ 000001f0953de900] Task finished with error: Invalid argument
+[12-31 07:48:00.338] [vost#0:0/av1_nvenc @ 000001f0953de900] Terminating thread with error: Invalid argument
+[12-31 07:48:00.338] [out#0/null @ 000001f0953dc840] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.390] encoder h264_amf not usable: F
+[12-31 07:48:00.390] [vost#0:0/h264_amf @ 0000024e1df90840] Task finished with error: Invalid argument
+[12-31 07:48:00.390] [vost#0:0/h264_amf @ 0000024e1df90840] Terminating thread with error: Invalid argument
+[12-31 07:48:00.390] [out#0/null @ 0000024e1c0df040] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.444] encoder hevc_amf not usable: F
+[12-31 07:48:00.444] [vost#0:0/hevc_amf @ 000002babec909c0] Task finished with error: Invalid argument
+[12-31 07:48:00.444] [vost#0:0/hevc_amf @ 000002babec909c0] Terminating thread with error: Invalid argument
+[12-31 07:48:00.444] [out#0/null @ 000002babe5e9540] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:00.495] encoder av1_amf not usable: EOF
+[12-31 07:48:00.495] [vost#0:0/av1_amf @ 000001877baaa400] Task finished with error: Invalid argument
+[12-31 07:48:00.495] [vost#0:0/av1_amf @ 000001877baaa400] Terminating thread with error: Invalid argument
+[12-31 07:48:00.495] [out#0/null @ 000001877d9a9cc0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.072] ===== Im CaptureRecorder 1.2 start  python 3.12.10  admin=True
+[12-31 07:48:02.422] monitor probe 0 failed:
+[12-31 07:48:02.422] Stream mapping:
+[12-31 07:48:02.422]   format:default -> Stream #0:0 (wrapped_avframe)
+[12-31 07:48:02.422] Press [q] to stop, [?] for help
+[12-31 07:48:02.422] [Parsed_ddagrab_0 @ 0000022329a371c0] Failed to create D3D11VA device.
+[12-31 07:48:02.422] [Parsed_ddagrab_0 @ 0000022329a371c0] Failed to configure output pad on Parsed_ddagrab_0
+[12-31 07:48:02.422] [fc#0 @ 0000022327f08dc0] Error configuring filter graph: Unknown error occurred
+[12-31 07:48:02.422] [fc#0 @ 0000022327f08dc0] Task finished with error: Unknown error occurred
+[12-31 07:48:02.422] [fc#0 @ 0000022327f08dc0] Terminating thread with error: Unknown error occurred
+[12-31 07:48:02.422] [vost#0:0/wrapped_avframe @ 0000022327f09d00] [enc:wrapped_avframe @ 0000022327f0e300] Could not open encoder before EOF
+[12-31 07:48:02.422] [vost#0:0/wrapped_avframe @ 0000022327f09d00] Task finished with error: Invalid argument
+[12-31 07:48:02.422] [vost#0:0/wrapped_avframe @ 0000022327f09d00] Terminating thread with error: Invalid argument
+[12-31 07:48:02.422] [out#0/null @ 0000022327f9d8c0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.422] frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.01    
+[12-31 07:48:02.422] Conversion failed!
+[12-31 07:48:02.521] encoder h264_nvenc not usable: vost#0:0/h264_nvenc @ 00000210ff9a0400] Task finished with error: Invalid argument
+[12-31 07:48:02.521] [vost#0:0/h264_nvenc @ 00000210ff9a0400] Terminating thread with error: Invalid argument
+[12-31 07:48:02.521] [out#0/null @ 00000210fedbd900] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.578] encoder hevc_nvenc not usable: vost#0:0/hevc_nvenc @ 000002ef26d607c0] Task finished with error: Invalid argument
+[12-31 07:48:02.578] [vost#0:0/hevc_nvenc @ 000002ef26d607c0] Terminating thread with error: Invalid argument
+[12-31 07:48:02.578] [out#0/null @ 000002ef24bbd100] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.634] encoder av1_nvenc not usable: 
+[12-31 07:48:02.634] [vost#0:0/av1_nvenc @ 00000258ffba0840] Task finished with error: Invalid argument
+[12-31 07:48:02.634] [vost#0:0/av1_nvenc @ 00000258ffba0840] Terminating thread with error: Invalid argument
+[12-31 07:48:02.634] [out#0/null @ 00000258ff4b9100] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.690] encoder h264_amf not usable: F
+[12-31 07:48:02.690] [vost#0:0/h264_amf @ 000001ed594d0c00] Task finished with error: Invalid argument
+[12-31 07:48:02.690] [vost#0:0/h264_amf @ 000001ed594d0c00] Terminating thread with error: Invalid argument
+[12-31 07:48:02.690] [out#0/null @ 000001ed58f68dc0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.746] encoder hevc_amf not usable: F
+[12-31 07:48:02.746] [vost#0:0/hevc_amf @ 00000255bc6ff600] Task finished with error: Invalid argument
+[12-31 07:48:02.746] [vost#0:0/hevc_amf @ 00000255bc6ff600] Terminating thread with error: Invalid argument
+[12-31 07:48:02.746] [out#0/null @ 00000255bc6fe600] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.797] encoder av1_amf not usable: EOF
+[12-31 07:48:02.797] [vost#0:0/av1_amf @ 000002ab0382c580] Task finished with error: Invalid argument
+[12-31 07:48:02.797] [vost#0:0/av1_amf @ 000002ab0382c580] Terminating thread with error: Invalid argument
+[12-31 07:48:02.797] [out#0/null @ 000002ab052c8ec0] Nothing was written into output file, because at least one of its streams received no packets.
+[12-31 07:48:02.896] probe: ffmpeg=C:\Users\runneradmin\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe ver=9.1-full_build-www.gyan.dev ddagrab=True mons=[] encs=['libx264']

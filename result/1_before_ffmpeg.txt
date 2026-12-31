@@ -1,0 +1,9 @@
+exit code: 0
+Im CaptureRecorder 1.2 self-test
+  Python      : 3.12.10
+  settings/log: C:\Users\runneradmin\AppData\Roaming\ImCaptureRecorder
+  FFmpeg      : NOT FOUND
+  audio lib   : OK
+  outputs     : []
+  mics        : []
+  admin       : True

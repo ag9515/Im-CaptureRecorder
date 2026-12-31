@@ -1,0 +1,13 @@
+exit code: 0
+Im CaptureRecorder 1.2 self-test
+  Python      : 3.12.10
+  settings/log: C:\Users\runneradmin\AppData\Roaming\ImCaptureRecorder
+  FFmpeg      : C:\Users\runneradmin\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe
+  version     : 9.1-full_build-www.gyan.dev
+  ddagrab     : OK
+  monitors    : []
+  encoders    : ['libx264']
+  audio lib   : OK
+  outputs     : []
+  mics        : []
+  admin       : True

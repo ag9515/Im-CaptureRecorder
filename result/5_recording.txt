@@ -1,0 +1,11 @@
+exit code: 3
+ffmpeg   : C:\Users\runneradmin\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe
+monitors : []
+encoders : ['libx264']
+CANNOT RECORD (no monitor or encoder)
+
+FullName                                                                Length
+--------                                                                ------
+D:\a\Im-CaptureRecorder\Im-CaptureRecorder\dist\ImCaptureRecorder.exe 11716480
+
+
